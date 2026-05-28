@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezeptbuch</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="bg-pattern"></div>
+    <div class="bg-glow bg-glow--top"></div>
+    <div class="bg-glow bg-glow--bottom"></div>
+
+    <main class="page">
+
+        <header class="hero">
+            <div class="hero-shine"></div>
+            <div class="hero-orb hero-orb--1"></div>
+            <div class="hero-orb hero-orb--2"></div>
+            <div class="hero-orb hero-orb--3"></div>
+            <div class="hero-content">
+                <span class="hero-icon">🍽️</span>
+                <h1>Mein Rezeptbuch</h1>
+                <p class="hero-subtitle">Eine kuratierte Sammlung handverlesener Lieblingsgerichte</p>
+                <div class="hero-divider">
+                    <span></span>
+                    <span>✦</span>
+                    <span></span>
+                </div>
+            </div>
+        </header>
+
+        <section class="form-panel">
+            <div class="panel-header">
+                <span class="panel-icon">📝</span>
+                <h2>Neues Rezept</h2>
+            </div>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="rezept-name">Name des Gerichts</label>
+                    <input id="rezept-name" type="text" placeholder="z. B. Spaghetti Carbonara" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="rezept-zutaten">Zutaten</label>
+                    <input id="rezept-zutaten" type="text" placeholder="z. B. Pasta, Ei, Speck, Parmesan" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="rezept-kategorie">Kategorie</label>
+                    <div class="select-wrapper">
+                        <select id="rezept-kategorie">
+                            <option value="Hauptspeise">🍝 Hauptspeise</option>
+                            <option value="Vorspeise">🥗 Vorspeise</option>
+                            <option value="Dessert">🍰 Dessert</option>
+                            <option value="Snack">🥨 Snack</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="rezept-bewertung">Bewertung</label>
+                    <div class="rating-input-wrapper">
+                        <input id="rezept-bewertung" type="number" min="1" max="5" value="3">
+                        <span class="rating-preview" id="rating-preview"></span>
+                    </div>
+                </div>
+            </div>
+            <button id="add-btn" type="button">
+                <span class="btn-icon">＋</span>
+                <span>Rezept hinzufügen</span>
+            </button>
+        </section>
+
+        <!--ERWEITERUNG: API Panel-->
+        <section class="api-panel">
+            <div class="panel-header">
+                <span class="panel-icon">🌐</span>
+                <h2>Zufälliges Rezept entdecken</h2>
+            </div>
+            <p class="api-description">Lass dich von TheMealDB inspirieren und hole dir ein zufälliges Rezept aus aller Welt.</p>
+            <div class="api-actions">
+                <button id="api-random-btn" type="button" class="api-btn">
+                    <span class="btn-icon">🎲</span>
+                    <span>Zufallsrezept laden</span>
+                </button>
+                <span id="api-loading" class="api-loading hidden">
+                    <span class="spinner"></span>
+                    <span>Lade Rezept...</span>
+                </span>
+                <span id="api-error" class="api-error hidden"></span>
+            </div>
+            <div id="api-result" class="api-result hidden"></div>
+        </section>
+
+        <section class="filter-panel">
+            <div class="filter-group">
+                <label for="filter-kategorie">📋 Filtern nach</label>
+                <div class="select-wrapper select-wrapper--inline">
+                    <select id="filter-kategorie">
+                        <option value="Alle">Alle Kategorien</option>
+                        <option value="Vorspeise">🥗 Vorspeisen</option>
+                        <option value="Hauptspeise">🍝 Hauptspeisen</option>
+                        <option value="Dessert">🍰 Desserts</option>
+                        <option value="Snack">🥨 Snacks</option>
+                    </select>
+                </div>
+            </div>
+            <p id="rezept-summary" class="summary-text"></p>
+        </section>
+
+        <div class="stats-bar">
+            <div class="stat-badge stat-vorspeise">
+                <span class="stat-icon">🥗</span>
+                <span class="stat-label">Vorspeisen</span>
+                <span id="stat-vorspeise" class="stat-number">0</span>
+                <div class="stat-bar-fill stat-bar-fill--vorspeise"></div>
+            </div>
+            <div class="stat-badge stat-hauptspeise">
+                <span class="stat-icon">🍝</span>
+                <span class="stat-label">Hauptspeisen</span>
+                <span id="stat-hauptspeise" class="stat-number">0</span>
+                <div class="stat-bar-fill stat-bar-fill--hauptspeise"></div>
+            </div>
+            <div class="stat-badge stat-dessert">
+                <span class="stat-icon">🍰</span>
+                <span class="stat-label">Desserts</span>
+                <span id="stat-dessert" class="stat-number">0</span>
+                <div class="stat-bar-fill stat-bar-fill--dessert"></div>
+            </div>
+            <div class="stat-badge stat-snack">
+                <span class="stat-icon">🥨</span>
+                <span class="stat-label">Snacks</span>
+                <span id="stat-snack" class="stat-number">0</span>
+                <div class="stat-bar-fill stat-bar-fill--snack"></div>
+            </div>
+        </div>
+
+        <section class="rezept-section">
+            <div class="panel-header">
+                <span class="panel-icon">📖</span>
+                <h2>Gesammelte Rezepte</h2>
+            </div>
+            <ul id="rezept-list" class="rezept-list"></ul>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-divider">
+                <span></span>
+                <span>✦</span>
+                <span></span>
+            </div>
+            <p>Rezeptbuch &mdash; WMC Sommersemester 2026</p>
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
